@@ -221,7 +221,8 @@ h1 span { color: var(--muted); }
 .marquee[data-pause]:hover .marquee-group { animation-play-state: paused; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(calc(-100% - var(--gap))); } }
 @keyframes marquee-vertical { from { transform: translateY(0); } to { transform: translateY(calc(-100% - var(--gap))); } }
-@media (prefers-reduced-motion: reduce) { .marquee-group { animation: none; } .marquee { flex-wrap: wrap; } }
+/* Como el Marquee original de Magic UI: siempre animado (lento, se pausa al pasar el ratón).
+   Antes, con "movimiento reducido" se mostraban las 4 copias apiladas y las tecnologías salían repetidas. */
 
 .stack-band {
   position: relative; margin: 0 calc(-1 * var(--pad)); padding: 56px 0 64px; border-top: 1px solid var(--line-soft);
