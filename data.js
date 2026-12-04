@@ -120,4 +120,26 @@ const PERFIL = {
   idiomas: [
     { nombre: "Español", nivel: "Nativo" },
   ],
+
+  // Hoja de vida de UNA página (se genera al pulsar "CV ↓" / imprimir)
+  cv: {
+    titular: "Estudiante de Ingeniería de Software · Desarrollo Web y Móvil",
+    lema: "Desarrollo aplicaciones web y móviles con JavaScript, React y React Native.",
+    web: "https://portfolio-dun-pi-83.vercel.app",
+    perfil:
+      "Estudiante de Ingeniería de Software en la Universidad de Cartagena. Creé NeuroFisk, una app web (PWA) " +
+      "y Android que lee el pulso real de un reloj por Bluetooth, estima el riesgo de una crisis epiléptica y avisa " +
+      "al contacto de emergencia. Me gusta llevar una idea de principio a fin: diseñarla, programarla, probarla y documentarla.",
+    destacados: [
+      ["Hardware real", "Lectura del pulso de un reloj por Bluetooth BLE (servicio 0x180D)."],
+      ["Calidad y pruebas", "96 tests automáticos con Vitest e integración continua en GitHub Actions."],
+      ["Web y móvil", "PWA instalable y app Android con Expo y Capacitor, con lógica compartida."],
+    ],
+    tecnologias: [
+      ["Frontend", "JavaScript · React 19 · HTML5 · CSS3 · Vite · PWA"],
+      ["Móvil", "React Native · Expo · Capacitor · Bluetooth BLE · Android SDK · Java / Gradle"],
+      ["Backend", "Node.js · Funciones serverless en Vercel"],
+      ["Herramientas", "Git & GitHub · GitHub Actions · Vitest · pnpm · Vercel"],
+    ],
+  },
 };

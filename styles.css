@@ -185,27 +185,40 @@ h1 span { color: var(--muted); }
   .phone { width: 280px; height: 580px; }
 }
 
-/* ---------- CV imprimible ---------- */
+/* ---------- CV imprimible: una sola hoja (botón "CV ↓") ---------- */
+.cv { display: none; }
 @media print {
-  @page { margin: 14mm; }
-  body { background: #fff; color: #111; font-size: 10.5pt; }
-  .nav, .hero-photo, .status, .phone-wrap, .case-links, .contact, .footer, .label::before, .caption { display: none !important; }
-  .reveal { opacity: 1 !important; transform: none !important; }
-  main { padding: 0; max-width: none; }
-  .hero { display: block; padding: 0 0 12px; border-bottom: 1.5px solid #111; }
-  h1 { font-size: 34pt; margin: 4px 0 10px; }
-  .lead, .case-slogan, .stack-line, .timeline .inst, .about { color: #222; }
-  .eyebrow, .case-desc, .features p, .project-list p, .timeline p, .timeline .period, .estado li span:last-child, .note, .facts span, .h3, .label, .plain li small { color: #555 !important; }
-  .hero-links a { border: 0; }
-  .block { display: block; padding: 14px 0; border-bottom: 1px solid #ccc; }
-  .label { font-weight: 600; color: #111 !important; margin-bottom: 8px; }
-  .case { display: block; } .case-name { font-size: 22pt; }
-  .about { font-size: 13pt; max-width: none; }
-  .features, .case-bottom, .grid-3 { margin-top: 12px; gap: 0 24px; }
-  .features li, .timeline li, .project-list a { padding: 8px 0; break-inside: avoid; border-color: #ddd; }
-  .formula { background: none; border-color: #ccc; color: #222; padding: 10px; }
-  .facts { margin: 12px 0; border-color: #ccc; } .facts li { border-color: #ccc; } .facts b { font-size: 16pt; }
-  .estado li, .plain li { border-color: #eee; }
+  @page { size: A4; margin: 12mm 14mm; }
+  html, body { background: #fff !important; }
+  body > *:not(.cv) { display: none !important; }
+  .cv {
+    display: block; color: #1c1c1c; font: 400 8.6pt/1.42 var(--mono);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .cv h1 { font: 700 23pt/1.1 var(--mono); letter-spacing: -.02em; color: #111; }
+  .cv h1 span { color: #1a7f52; }
+  .cv-head { display: flex; justify-content: space-between; gap: 18px; }
+  .cv-head > div { flex: 1; }
+  .cv-head img { width: 27mm; height: 32mm; object-fit: cover; border: 1px solid #ccc; }
+  .cv-rol { font-weight: 600; font-size: 9.6pt; margin-top: 6px; color: #111; }
+  .cv-lema { font-size: 9.6pt; }
+  .cv-contacto { margin-top: 6px; padding-top: 5px; border-top: 1px solid #ccc; font-size: 7.6pt; color: #444; }
+  .cv-contacto b { color: #111; } .cv-contacto span { white-space: nowrap; }
+  .cv h2 {
+    font: 700 11pt/1.2 var(--mono); color: #111; margin: 11px 0 6px; padding-bottom: 3px;
+    border-bottom: 1.5px solid #111; break-after: avoid;
+  }
+  .cv-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 6px; font-size: 7.8pt; }
+  .cv h4 { font-size: 9.4pt; font-weight: 700; color: #111; }
+  .cv-3 h4 { font-size: 8.6pt; }
+  .cv h4 em { font-size: 7.6pt; font-weight: 600; color: #444; }
+  .cv h4 span { font-weight: 400; }
+  .cv-item { padding: 5px 0 6px; border-bottom: 1px solid #ddd; break-inside: avoid; }
+  .cv-item:last-of-type { border-bottom: 0; }
+  .cv-item small { display: block; font-size: 7.4pt; color: #666; margin-top: 2px; }
+  .cv-item small.cv-links { color: #333; }
+  .cv-tec { list-style: none; } .cv-tec li { margin: 2px 0; }
+  .cv footer { margin-top: 10px; padding-top: 4px; border-top: 1px solid #ccc; font-size: 7.4pt; color: #666; }
 }
 
 /* ---------- Marquee (port de Magic UI: magicui.design/docs/components/marquee) ---------- */

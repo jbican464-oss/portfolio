@@ -122,11 +122,55 @@
   mb.addEventListener("click", () => mb.setAttribute("aria-expanded", links.classList.toggle("open")));
   links.addEventListener("click", (e) => { if (e.target.tagName === "A") links.classList.remove("open"); });
 
-  // ---------- CV ----------
-  $("#btn-cv").addEventListener("click", () => {
-    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("show"));
-    window.print();
-  });
+  // ---------- CV de una página (solo para imprimir) ----------
+  const C = P.cv, cv = $("#cv");
+  if (C && cv) {
+    const [nom, ...ape] = P.nombre.split(" ");
+    const sinProto = (u) => u.replace(/^https?:\/\//, "");
+    const contacto = [
+      P.email && esc(P.email),
+      P.linkedin && `<b>LinkedIn</b> ${esc(sinProto(P.linkedin))}`,
+      P.github && `<b>GitHub</b> ${esc(sinProto(P.github))}`,
+      C.web && `<b>Portafolio</b> ${esc(sinProto(C.web))}`,
+    ].filter(Boolean).map((x) => `<span>${x}</span>`).join(" · ");
+    const proyecto = (p) => `
+      <div class="cv-item">
+        <h4>${esc(p.titulo.split(" — ")[0])}${p.titulo.includes(" — ") ? ` <em>· ${esc(p.titulo.split(" — ")[1])}</em>` : ""}</h4>
+        <p>${esc(p.descripcion)}</p>
+        <small>${p.tecnologias.map(esc).join(" · ")}</small>
+        <small class="cv-links">${p.demo ? `<b>Ver demo</b> ${esc(sinProto(C.web + "/" + p.demo))} &nbsp; ` : ""}${p.codigo ? `<b>Código</b> ${esc(sinProto(p.codigo))}` : ""}</small>
+      </div>`;
+    const D2 = P.destacado;
+    cv.innerHTML = `
+      <header class="cv-head">
+        <div>
+          <h1>${esc(nom)} <span>${esc(ape.join(" "))}</span></h1>
+          <p class="cv-rol">${esc(C.titular)}</p>
+          <p class="cv-lema">${esc(C.lema)}</p>
+          <p class="cv-contacto">${contacto}</p>
+        </div>
+        ${P.foto ? `<img src="${esc(P.foto)}" alt="">` : ""}
+      </header>
+      <h2>Perfil profesional</h2>
+      <p>${esc(C.perfil)}</p>
+      <div class="cv-3">${C.destacados.map(([t, d]) => `<div><h4>${esc(t)}</h4><p>${esc(d)}</p></div>`).join("")}</div>
+      <h2>Proyectos</h2>
+      ${D2 ? `<div class="cv-item">
+        <h4>${esc(D2.nombre)} <em>· ${esc(D2.eslogan)}</em></h4>
+        <p>${esc(D2.descripcion)}</p>
+        <small>${D2.stack.map(esc).join(" · ")}</small>
+        <small class="cv-links"><b>Ver demo</b> ${esc(sinProto(C.web + "/" + D2.demo))} &nbsp; <b>Código</b> ${esc(sinProto(D2.codigo))}</small>
+      </div>` : ""}
+      ${P.proyectos.filter((p) => !p.destacado).map(proyecto).join("")}
+      <h2>Educación</h2>
+      ${P.estudios.map((e) => `<div class="cv-item"><small>${esc(e.periodo)}</small>
+        <h4>${esc(e.titulo)} <span>· ${esc(e.institucion)}</span></h4>${e.descripcion ? `<p>${esc(e.descripcion)}</p>` : ""}</div>`).join("")}
+      <h2>Tecnologías</h2>
+      <ul class="cv-tec">${C.tecnologias.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join("")}
+        <li><b>Idiomas:</b> ${P.idiomas.map((i) => `${esc(i.nombre)} (${esc(i.nivel.toLowerCase())})`).join(" · ")}</li></ul>
+      <footer>© ${new Date().getFullYear()} ${esc(P.nombre)}</footer>`;
+  }
+  $("#btn-cv").addEventListener("click", () => window.print());
 })();
 
 // ---------- GitHub ----------
